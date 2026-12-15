@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Website visits · Pôlche (private)</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.st-wrap{max-width:1040px;margin:0 auto;padding:36px 24px 60px}
+.st-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0 28px}
+.st-kpi{background:#fff;border:1px solid #E6DED0;border-radius:10px;padding:16px 18px}
+.st-kpi b{display:block;font:600 1.9rem/1.1 var(--serif,serif);color:#16263D}
+.st-kpi span{font-size:.85rem;color:#5E6673}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.st-card{background:#fff;border:1px solid #E6DED0;border-radius:10px;padding:18px 20px}
+.st-card h2{font-size:1.15rem;margin:0 0 12px}
+.st-row{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:10px;align-items:center;padding:5px 0;font-size:.92rem}
+.st-bar{height:8px;background:#EFE7DA;border-radius:4px;margin-top:4px;overflow:hidden}
+.st-bar i{display:block;height:100%;background:#16263D;border-radius:4px}
+.st-row span.n{text-align:right;font-variant-numeric:tabular-nums}
+.st-days{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:8px;border-bottom:1px solid #E6DED0}
+.st-days div{flex:1;background:#16263D;border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.st-days div.act{background:#A07A40}
+.st-axis{display:flex;justify-content:space-between;font-size:.78rem;color:#5E6673;margin-top:6px}
+.st-muted{color:#5E6673;font-size:.9rem}
+#st-key{width:100%;padding:11px 12px;border:1px solid #D8CBB4;border-radius:8px;font-size:1rem;background:#fff}
+</style>
+</head>
+<body>
+<main id="main" class="st-wrap">
+ <p class="eyebrow">Private · not linked from the website</p>
+ <h1 style="margin:0">Website visits</h1>
+ <p class="st-muted">Anonymous counts: page views by country and Indian state, where visitors came from, and how many went on to order, apply or enquire. No personal data.</p>
+ <form id="st-login" class="card" style="max-width:520px">
+  <label for="st-key">Report key</label>
+  <input id="st-key" type="password" autocomplete="current-password" required minlength="12">
+  <label for="st-days" style="margin-top:12px">Period</label>
+  <select id="st-days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select>
+  <div class="actions"><button class="btn" type="submit">Show</button></div>
+  <p id="st-msg" class="small" role="status"></p>
+ </form>
+ <div id="st-out" hidden></div>
+</main>
+<script src="js/config.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.POLCHE || {}, base = String(C.visitUrl || "").replace(/\/$/, "");
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var fmt = function (n) { return Number(n || 0).toLocaleString("en-IN"); };
+  var COUNTRY = {}; try { var dn = new Intl.DisplayNames(["en"], { type: "region" }); COUNTRY = { name: function (c) { return dn.of(c) || c; } }; } catch (e) { COUNTRY = { name: function (c) { return c; } }; }
+  var SRC = { direct: "Typed the address or a bookmark", search: "Search engines", whatsapp: "WhatsApp", social: "Social media", internal: "Moved between our pages", other: "Other websites" };
+  try { var k = sessionStorage.getItem("polche_stats_key"); if (k) $("#st-key").value = k; } catch (e) {}
+  if (!base) $("#st-msg").textContent = "The visit counter is not switched on yet: add its address as visitUrl in js/config.js (see the guide).";
+
+  function rows(list, label, value) {
+    var max = Math.max.apply(null, list.map(value).concat([1]));
+    return list.length ? list.map(function (x) {
+      var v = value(x);
+      return '<div class="st-row"><div>' + esc(label(x)) + '<div class="st-bar"><i style="width:' + Math.round(100 * v / max) + '%"></i></div></div><span class="n">' + fmt(v) + '</span></div>';
+    }).join("") : '<p class="st-muted">No visits yet.</p>';
+  }
+  function render(d) {
+    var t = d.totals || {}, all = d.all_time || {};
+    var acts = (t.orders || 0) + (t.applications || 0) + (t.enquiries || 0);
+    var conv = t.views ? (100 * acts / t.views) : 0;
+    var daily = d.daily || [], maxV = Math.max.apply(null, daily.map(function (x) { return x.views; }).concat([1]));
+    var R = C.reach || {}, pub = (all.states || 0) >= (R.minStates || 10) && (all.countries || 0) >= (R.minCountries || 5);
+    $("#st-out").innerHTML =
+      '<div class="st-kpis">' +
+      '<div class="st-kpi"><b>' + fmt(t.views) + '</b><span>page views</span></div>' +
+      '<div class="st-kpi"><b>' + fmt(t.states) + '</b><span>Indian states</span></div>' +
+      '<div class="st-kpi"><b>' + fmt(t.countries) + '</b><span>countries</span></div>' +
+      '<div class="st-kpi"><b>' + fmt(t.orders) + '</b><span>test orders placed</span></div>' +
+      '<div class="st-kpi"><b>' + fmt(t.applications) + '</b><span>course applications</span></div>' +
+      '<div class="st-kpi"><b>' + conv.toFixed(1) + '%</b><span>of views led to an order, application or enquiry</span></div></div>' +
+      '<p class="st-muted">All time: ' + fmt(all.visits) + ' views from ' + fmt(all.states) + ' Indian states and ' + fmt(all.countries) + ' countries. The public counter on the home page is <b>' + (pub ? "showing" : "hidden") + '</b> (it shows from ' + (R.minStates || 10) + ' states and ' + (R.minCountries || 5) + ' countries).</p>' +
+      '<div class="st-card" style="margin:18px 0"><h2>Views per day</h2>' +
+      (daily.length ? '<div class="st-days">' + daily.map(function (x) { return '<div title="' + esc(x.day) + ': ' + fmt(x.views) + ' views, ' + fmt(x.actions) + ' orders, applications or enquiries" style="height:' + Math.max(2, Math.round(100 * x.views / maxV)) + '%"></div>'; }).join("") + '</div><div class="st-axis"><span>' + esc(daily[0].day) + '</span><span>' + esc(daily[daily.length - 1].day) + '</span></div>' : '<p class="st-muted">No visits yet.</p>') + '</div>' +
+      '<div class="st-grid">' +
+      '<div class="st-card"><h2>Indian states</h2>' + rows(d.states || [], function (x) { return x.name; }, function (x) { return x.views; }) + '</div>' +
+      '<div class="st-card"><h2>Countries</h2>' + rows(d.countries || [], function (x) { return COUNTRY.name(x.code); }, function (x) { return x.views; }) + '</div>' +
+      '<div class="st-card"><h2>Where visitors came from</h2>' + rows(d.sources || [], function (x) { return (SRC[x.source] || x.source) + (x.actions ? " · " + fmt(x.actions) + " acted" : ""); }, function (x) { return x.views; }) + '</div>' +
+      '<div class="st-card"><h2>Most viewed pages</h2>' + rows(d.pages || [], function (x) { return x.page; }, function (x) { return x.views; }) + '</div>' +
+      ((d.other_sites || []).length ? '<div class="st-card"><h2>Other websites linking to us</h2>' + rows(d.other_sites, function (x) { return x.site; }, function (x) { return x.views; }) + '</div>' : '') +
+      '</div>';
+    $("#st-out").hidden = false;
+  }
+  $("#st-login").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!base) return;
+    var key = $("#st-key").value.trim(), msg = $("#st-msg");
+    msg.textContent = "Loading…";
+    fetch(base + "/report?days=" + encodeURIComponent($("#st-days").value), { headers: { "x-report-key": key } })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        if (!x.ok) { msg.textContent = x.j && x.j.error ? x.j.error + "." : "Could not load the report."; return; }
+        try { sessionStorage.setItem("polche_stats_key", key); } catch (e) {}
+        msg.textContent = ""; render(x.j);
+      }).catch(function () { msg.textContent = "Could not reach the visit counter. Check visitUrl in js/config.js."; });
+  });
+})();
+</script>
+</body>
+</html>

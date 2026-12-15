@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection points · Pôlche Oncology</title>
+<meta name="description" content="Find a Pôlche Oncology sample collection point in South India by PIN code.">
+<meta property="og:title" content="Collection points · Pôlche Oncology">
+<meta property="og:description" content="Find a Pôlche Oncology sample collection point in South India by PIN code.">
+<meta property="og:image" content="images/icon-512.png">
+<meta name="theme-color" content="#16263D">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="oncology.html" aria-label="Pôlche Oncology home"><img src="images/mark-navy.png" alt=""><span><span class="word">PÔLCHE</span><span class="sub">Oncology</span></span></a>
+<button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="index.html" class="nav-home">Home</a><a href="tests.html">Tests</a><a href="track.html">Track test order</a><a href="collection.html" aria-current="page">Collection points</a><a href="doctors.html">For doctors</a><a href="order.html">Order</a><a href="contact.html">Contact</a><a class="switch" href="academia.html">Academia →</a></nav></div></header>
+<main id="main">
+
+<section class="hero" style="padding-bottom:30px"><div class="wrap">
+ <div class="eyebrow">Collection points</div><h1>Where to give your sample</h1>
+ <p class="lead">Enter your PIN code to find the nearest collection point. If we are not in your district yet, our front desk will help.</p>
+ <form id="pin-form" class="searchbar" style="margin-top:24px;max-width:520px"><label for="pin" class="skip">PIN code</label>
+  <input id="pin" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit PIN code, for example 625006" autocomplete="postal-code">
+  <button id="pin-btn" class="btn" type="submit">Find</button></form>
+</div></section>
+<section style="padding-top:0"><div class="wrap narrow">
+ <div id="pin-result" hidden></div>
+ <form id="enquiry-form" data-table="collection_enquiries" data-ref="PC" hidden style="margin-top:22px">
+  <div class="hp" aria-hidden="true"><label>Leave empty<input class="hp-field" tabindex="-1" autocomplete="off" name="website"></label></div>
+  <fieldset><legend>Ask the front desk</legend>
+   <div class="row"><div><label for="c_name">Your name</label><input type="text" id="c_name" name="name" required maxlength="120"></div>
+    <div><label for="c_phone">Mobile number</label><input type="tel" id="c_phone" name="phone" required maxlength="20"></div></div>
+   <label for="c_addr">Address or area <span class="opt">(optional)</span></label><input type="text" id="c_addr" name="address" maxlength="300">
+   <input type="hidden" name="pincode"><input type="hidden" name="district_found"><input type="hidden" name="state_found"><input type="hidden" name="matched_status">
+   <label class="check"><input type="checkbox" name="whatsapp_ok"> <span>You may send me the details on WhatsApp.</span></label>
+   <label class="check"><input type="checkbox" name="consent_contact"> <span>I agree that Pôlche may use these details to contact me about sample collection. (<a href="privacy.html" target="_blank">Privacy notice</a>)</span></label>
+  </fieldset>
+  <button class="btn gold" type="submit">Send to front desk</button>
+ </form>
+ <div id="done" hidden class="card"><h3>Thank you</h3><p>Your reference is <b data-ref-out></b>. Our front desk will contact you within one working day.</p><p class="notice warn" data-preview-note hidden><b>Preview mode:</b> the website is not yet connected to the Pôlche database, so this was not saved. (See the setup guide, Part 5.)</p></div>
+</div></section>
+<section class="section-sand"><div class="wrap narrow">
+ <div class="eyebrow">Where we collect</div><h2>South India</h2>
+ <p><b>Collecting now:</b> <span id="active-list"></span>. We are adding more places. Tap a state to see its cities.</p>
+ <div id="place-list"></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+ <div><div class="foot-brand"><img src="images/mark-white.png" alt=""><span class="word">PÔLCHE</span></div>
+  <p>Cancer Diagnostics and Education, India.</p>
+  <p><a data-phone href="#"></a><br><a data-email href="#"></a><br><span data-hours></span></p></div>
+ <div><h4>Oncology lab</h4><ul><li><a href="tests.html">Find a molecular test</a></li><li><a href="order.html">Order a test</a></li><li><a href="track.html">Track a test order</a></li><li><a href="whatsapp.html">Order on WhatsApp</a></li><li><a href="collection.html">Collection points</a></li><li><a href="doctors.html">For doctors</a></li><li><a href="biomarkers.html">Biomarker guide</a></li><li><a href="demo.html">Try an example order</a></li><li><a href="pay.html">Pay a bill</a></li></ul></div>
+ <div><h4>Academia</h4><ul><li><a href="academia.html">About</a></li><li><a href="courses.html">Courses</a></li><li><a href="apply.html">Apply</a></li><li><a href="course-status.html">Track a course application</a></li><li><a href="certificate.html">Request a certificate</a></li><li><a href="verify.html">Verify a certificate</a></li><li><a href="partner.html">Partner with us</a></li><li><a href="feedback.html">Suggestion box</a></li></ul></div>
+ <div><h4>Your rights</h4><ul><li><a href="privacy.html">Privacy notice</a></li><li><a href="consent.html">Consent, research and biobank</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="refunds.html">Refunds and cancellations</a></li><li><a href="delivery.html">Delivery of services</a></li><li><a href="contact.html#grievance">Grievances</a></li></ul></div>
+</div>
+<div class="legalline">
+ <p>© <span data-year></span> Pôlche Oncology Private Limited · CIN U86905TN2025PTC186229 · Madurai, TN, India · <a href="contact.html#legal">Company details</a><span data-reg></span></p>
+ <p>Pôlche Academia is the education division of Pôlche Oncology Private Limited. The information on this website is general and is not medical advice. Tests are carried out on the request of a registered medical practitioner, and results should be discussed with your doctor. In a medical emergency, call 108.</p>
+</div></div></footer>
+<script src="js/config.js"></script><script src="data/districts.js"></script><script src="js/app.js"></script>
+<script src="js/visits.js" defer></script><script src="js/collection.js"></script>
+</body>
+</html>
