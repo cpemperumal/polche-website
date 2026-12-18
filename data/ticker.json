@@ -1,0 +1,118 @@
+{
+  "_how_to_edit": "One object per headline. track is \"global\" or \"india\". date is YYYY-MM-DD (or YYYY-MM if the day is not known). url must be the official https page. Items you add by hand have no \"auto\" field and are never changed or removed by the daily GitHub Action. Items the Action adds carry \"auto\": true.",
+  "updated": "2026-12-17",
+  "items": [
+    {
+      "id": "g-2026-12-11-ema-chmp-december",
+      "date": "2026-12-11",
+      "track": "global",
+      "source": "EMA · CHMP",
+      "title": "December CHMP: conditional approval recommended for sonrotoclax in relapsed or refractory mantle cell lymphoma; positive opinion for taletrectinib in ROS1-positive NSCLC",
+      "url": "https://www.ema.europa.eu/en/news/meeting-highlights-committee-medicinal-products-human-use-chmp-7-10-december-2026"
+    },
+    {
+      "id": "g-2026-12-10-fda-talquetamab",
+      "date": "2026-12-10",
+      "track": "global",
+      "source": "FDA",
+      "title": "Talquetamab with daratumumab, with or without pomalidomide, approved for relapsed or refractory multiple myeloma after one prior line",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/oncology-cancerhematologic-malignancies-approval-notifications"
+    },
+    {
+      "id": "g-2026-12-03-fda-tirabrutinib",
+      "date": "2026-12-03",
+      "track": "global",
+      "source": "FDA",
+      "title": "Accelerated approval for tirabrutinib in relapsed primary central nervous system lymphoma",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/oncology-cancerhematologic-malignancies-approval-notifications"
+    },
+    {
+      "id": "g-2026-11-16-fda-giredestrant",
+      "date": "2026-11-16",
+      "track": "global",
+      "source": "FDA",
+      "title": "Giredestrant with everolimus approved for ER-positive, HER2-negative, ESR1-mutated advanced breast cancer",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/oncology-cancerhematologic-malignancies-approval-notifications"
+    },
+    {
+      "id": "g-2026-10-26-fda-talazoparib",
+      "date": "2026-10-26",
+      "track": "global",
+      "source": "FDA",
+      "title": "Talazoparib with enzalutamide approved for metastatic prostate cancer with HRR gene mutations",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/oncology-cancerhematologic-malignancies-approval-notifications"
+    },
+    {
+      "id": "g-2026-06-25-tga-capmatinib",
+      "date": "2026-06-25",
+      "track": "global",
+      "source": "TGA",
+      "title": "Capmatinib (Tabrecta) approved in Australia for NSCLC with a MET exon 14 skipping mutation",
+      "url": "https://www.tga.gov.au/news/whats-new"
+    },
+    {
+      "id": "g-2026-05-14-tga-elacestrant",
+      "date": "2026-05-14",
+      "track": "global",
+      "source": "TGA",
+      "title": "Decision summary: elacestrant (Orserdu) registered for advanced breast cancer with ESR1 mutations",
+      "url": "https://www.tga.gov.au/resources/auspmd/orserdu-elacestrant"
+    },
+    {
+      "id": "g-2026-02-26-asco-gastroesophageal",
+      "date": "2026-02-26",
+      "track": "global",
+      "source": "ASCO Guideline",
+      "title": "Advanced gastroesophageal cancer guideline update: predictive biomarker testing, including CLDN18.2 and PD-L1, before first-line therapy",
+      "url": "https://doi.org/10.1200/JCO-25-02958"
+    },
+    {
+      "id": "i-2026-12-31-icmr-ccr-eoi",
+      "date": "2026-12-31",
+      "track": "india",
+      "source": "ICMR",
+      "title": "Last date: Expression of Interest under the ICMR Intramural Centre for Collaborative Research (CCR) scheme",
+      "url": "https://www.icmr.gov.in/whats-new"
+    },
+    {
+      "id": "i-2026-07-niti-bioeconomy",
+      "date": "2026-07",
+      "track": "india",
+      "source": "NITI Aayog · Viksit Bharat",
+      "title": "Roadmap for building India as a leading bioeconomy by 2035, including diagnostics, as a pillar of Viksit Bharat 2047",
+      "url": "https://www.niti.gov.in/sites/default/files/2026-07/Roadmap-for-Building-India-as-a-Leading-Bioeconomy-Powerhouse.pdf"
+    },
+    {
+      "id": "i-2026-03-13-pib-multiomics",
+      "date": "2026-03-13",
+      "track": "india",
+      "source": "PIB · Science & Technology",
+      "title": "Union Science and Technology Minister opens Multi-Omics Summit 2026, with a focus on diagnostics and precision medicine",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2239776"
+    },
+    {
+      "id": "i-2026-02-14-pib-fof2",
+      "date": "2026-02-14",
+      "track": "india",
+      "source": "PIB · Startup India",
+      "title": "Cabinet approves Startup India Fund of Funds 2.0: ₹10,000 crore for deep-tech, tech-led manufacturing and early-growth startups",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2227994"
+    },
+    {
+      "id": "i-2026-02-04-dpiit-framework",
+      "date": "2026-02-04",
+      "track": "india",
+      "source": "DPIIT",
+      "title": "New startup recognition notification replaces the 2019 framework and formally defines deep-tech startups",
+      "url": "https://www.dpiit.gov.in/static/uploads/2026/02/119e52e2a36f652215a32c3ccc5f9c66.pdf"
+    },
+    {
+      "id": "i-2026-01-08-tn-deeptech-policy",
+      "date": "2026-01-08",
+      "track": "india",
+      "source": "Tamil Nadu · iTNT Hub",
+      "title": "Tamil Nadu Deep Tech Startup Policy 2025–26 released at UmagineTN: ₹100 crore to back 100 deep-tech startups",
+      "url": "https://itnthub.tn.gov.in/deeptechpolicy.html"
+    }
+  ]
+}

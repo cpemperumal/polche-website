@@ -1,0 +1,4 @@
+{
+  "_how_to_edit": "Prices shown on the test pages, in rupees, by test id (for example \"T001\": 7500). Leave empty until Leadership has confirmed the prices: each page then says the price is confirmed in writing before collection. Only factual prices: no offers or discounts (NMC October 2026 guidelines). After any change, run: python3 scripts/build_seo.py",
+  "prices": {}
+}

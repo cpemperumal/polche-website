@@ -50,7 +50,7 @@
         '<select id="cancel-reason"><option value="">' + T("Choose…") + '</option>' + reasons.map(function (r) { return '<option value="' + esc(r) + '">' + esc(T(r)) + "</option>"; }).join("") + '</select>' +
         '<div class="actions"><button class="btn ghost" type="submit">' + T("Cancel this order") + '</button></div><p class="small" id="cancel-msg" role="status"></p></form></details>';
     }
-    if (v.was_paid && v.status !== "reported") return '<p class="small muted">' + T(E.statusIndex(v.status) >= E.statusIndex("collected") ? "This order is paid. To cancel now that the sample has been collected, please call or WhatsApp our front desk; they will explain what can be refunded. See our <a href=\"refunds.html\">refunds policy</a>." : "This order is paid. To cancel, please call or WhatsApp our front desk; they will explain what can be refunded. See our <a href=\"refunds.html\">refunds policy</a>.") + '</p>';
+    if (v.was_paid && v.status !== "reported") return '<p class="small muted">' + T(E.statusIndex(v.status) >= E.statusIndex("collected") ? "This order is paid. To cancel now that the sample has been collected, please message our front desk on WhatsApp; they will explain what can be refunded. See our <a href=\"refunds.html\">refunds policy</a>." : "This order is paid. To cancel, please message our front desk on WhatsApp; they will explain what can be refunded. See our <a href=\"refunds.html\">refunds policy</a>.") + '</p>';
     return "";
   }
 
@@ -96,11 +96,11 @@
       btn.disabled = false;
       msg.textContent = T({
         phone_mismatch: "Those digits do not match the mobile number on this order.",
-        paid: "This order is already paid. Please call or WhatsApp our front desk to cancel and arrange a refund.",
-        too_late: "The sample has already been collected, so this order cannot be cancelled here. Please call our front desk.",
+        paid: "This order is already paid. Please message our front desk on WhatsApp to cancel and arrange a refund.",
+        too_late: "The sample has already been collected, so this order cannot be cancelled here. Please message our front desk on WhatsApp.",
         already_cancelled: "This order is already cancelled.",
         not_found: "We could not find this order."
-      }[r.reason] || r.message || "We could not cancel the order just now. Please call our front desk.");
+      }[r.reason] || r.message || "We could not cancel the order just now. Please message our front desk on WhatsApp.");
     } catch (err) { btn.disabled = false; msg.textContent = err.message; }
   }
 

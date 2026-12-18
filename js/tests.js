@@ -27,7 +27,7 @@
       var on = B.has(t.id);
       return '<article class="test">' +
         '<div><span class="tag">' + U.esc(t.cat) + '</span>' +
-        '<h3>' + U.esc(t.name) + '</h3>' +
+        '<h3>' + (window.POLCHE_TEST_PAGES && POLCHE_TEST_PAGES[t.id] ? '<a href="' + POLCHE_TEST_PAGES[t.id] + '">' + U.esc(t.name) + '</a>' : U.esc(t.name)) + '</h3>' +
         '<div class="meta">' +
           (t.genes && t.genes !== "—" ? '<span>Markers: ' + U.esc(t.genes) + '</span> · ' : '') +
           '<span>Sample: ' + U.esc(t.sample) + '</span> · <span>Used in: ' + U.esc(t.cancer) + '</span>' +

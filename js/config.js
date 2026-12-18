@@ -7,12 +7,12 @@
 var POLCHE = {
 
   /* --- 1. Contact details shown across the website ------------------ */
-  phone:        "+91 78100 39406",      // front desk (Jio, also the WhatsApp Business number)
+  phone:        "",                     // not shown on the website (decision 17 Dec 2026)
   whatsapp:     "917810039406",         // WhatsApp Business number, digits only with country code
   email:        "info@polche.com",
   academiaEmail:"info@polche.com",
   academiaPhone:"",                     // Academia admissions phone; if empty, the front desk number is shown
-  hours:        "Monday to Saturday, 8:00 AM to 6:00 PM",
+  hours:        "",                     // not shown on the website (decision 17 Dec 2026)
 
   /* Grievance Officer under the Digital Personal Data Protection Act 2023 */
   grievanceName:  "Grievance Officer",
@@ -69,7 +69,20 @@ var POLCHE = {
      only after BOTH numbers reach these thresholds. show: false hides it always. */
   reach: { show: true, minStates: 10, minCountries: 5 },
 
-  /* --- 6. Preview mode ----------------------------------------------- */
+  /* --- 6. Research and biobank (switched off) ------------------------- */
+  /* false = orders ask only the required testing consent and skip the optional
+     lifestyle questions; the consent and privacy pages hide research and biobank.
+     Switch on only after ethics committee approval and a Leadership decision. */
+  research: false,
+
+  /* --- 7. Sponsored charity (kept hidden) ---------------------------- */
+  /* Shows one quiet line in every footer and an entry under "MOUs and partnerships"
+     on the Partner Brief. Keep show: false until the charity is registered and
+     Leadership approves. Fill in name and url (https only) only when switching on:
+     anything written here is public on GitHub even while hidden. */
+  sponsor: { show: false, name: "", url: "" },
+
+  /* --- 8. Preview mode ----------------------------------------------- */
   /* true = shows the "private preview" bar. Set to false at public launch. */
   preview: true
 };

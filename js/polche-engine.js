@@ -27,10 +27,13 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
+  /* Research and biobank questions: off unless window.POLCHE.research is true (config.js) */
+  function research() { try { return !!(globalThis.POLCHE && globalThis.POLCHE.research === true); } catch (e) { return false; } }
+  var RESEARCH_FIELDS = ["consent_clinical_intelligence", "consent_research_contact", "residual_sample", "consent_biobank_genetic", "consent_biobank_share_india", "consent_biobank_commercial", "residual_note"];
   var CONSENT_VERSION = "2026-12-v4";
   /* Consent shown in Tamil is recorded as its own version ("2026-12-v4-ta"); its exact Tamil
      wording is in the consent_notices table, so the record shows what the person read. */
-  function consentVersion(lang) { return CONSENT_VERSION + (langOf(lang) === "ta" ? "-ta" : ""); }
+  function consentVersion(lang) { return (research() ? CONSENT_VERSION : "2026-12-v5") + (langOf(lang) === "ta" ? "-ta" : ""); }
   var LANGS = { en: "English", ta: "தமிழ்" };
   var ON = { en: true };   // languages switched on (English only in the first version)
   function setLanguages(list) {
@@ -316,6 +319,10 @@
   };
   /* The order form in a given language (same fields, same rules; only the wording changes) */
   function formFor(lang) {
+    var all = formForAll(lang);
+    return research() ? all : all.filter(function (f) { return RESEARCH_FIELDS.indexOf(f.name) < 0; });
+  }
+  function formForAll(lang) {
     var t = FORM_TEXT[langOf(lang)];
     if (!t) return ORDER_FORM;
     return ORDER_FORM.map(function (f) {
@@ -364,8 +371,8 @@
       sample_status: data.sample_status, collection_preference: data.collection_preference,
       notes: ["Ordered on WhatsApp from " + (session.phone || "unknown number") + (langOf(session.lang) !== "en" ? " (chat in " + LANGS[langOf(session.lang)] + ")" : "")].concat(session.photo ? ["Doctor’s request form photo received in chat"] : []).join(". "),
       consent_version: consentVersion(session.lang), consent_testing: !!data.consent_testing,
-      consent_clinical_intelligence: !!data.consent_clinical_intelligence, consent_research_contact: !!data.consent_research_contact,
-      residual_sample: data.residual_sample, consent_biobank_genetic: data.residual_sample === "biobank" && !!data.consent_biobank_genetic,
+      consent_clinical_intelligence: research() && !!data.consent_clinical_intelligence, consent_research_contact: research() && !!data.consent_research_contact,
+      residual_sample: research() ? data.residual_sample : "discard", consent_biobank_genetic: data.residual_sample === "biobank" && !!data.consent_biobank_genetic,
       consent_biobank_share_india: data.residual_sample === "biobank" && !!data.consent_biobank_share_india,
       consent_biobank_commercial: data.residual_sample === "biobank" && !!data.consent_biobank_commercial,
       consent_given_by: data.consent_given_by, consenter_name: data.consent_given_by === "self" ? null : (data.consenter_name || null),
@@ -381,7 +388,7 @@
       welcome: "Vanakkam 🙏 Welcome to *Pôlche Oncology*, Madurai.\n",
       how: "How can we help you today?", choose: "Choose",
       lang_set: "We will reply in English. For Tamil, type *தமிழ்*.",
-      human_ack: "Thank you. A member of our front desk will reply here (Monday to Saturday, 8 AM to 6 PM). Type *menu* at any time to go back.",
+      human_ack: "Thank you. A member of our front desk will reply here. Type *menu* at any time to go back.",
       human_waiting: "A member of our front desk will reply here. Type *menu* to go back to the automatic menu.",
       form_used: "This form has already been used. To place a new order, start again from the menu.",
       form_check: "Please check the form and add {list}. Tap *Fill in details* again.",
@@ -472,7 +479,7 @@
       welcome: "வணக்கம் 🙏 *Pôlche Oncology*, மதுரைக்கு வரவேற்கிறோம்.\n",
       how: "இன்று உங்களுக்கு எப்படி உதவலாம்?", choose: "தேர்வு செய்க",
       lang_set: "இனி தமிழில் பதிலளிப்போம். ஆங்கிலத்துக்கு மாற *English* என்று தட்டச்சு செய்யுங்கள்.",
-      human_ack: "நன்றி. எங்கள் முன் மேசை ஊழியர் இங்கே பதிலளிப்பார் (திங்கள் முதல் சனி, காலை 8 முதல் மாலை 6 வரை). மீண்டும் மெனுவுக்குச் செல்ல *menu* என்று தட்டச்சு செய்யுங்கள்.",
+      human_ack: "நன்றி. எங்கள் முன் மேசை ஊழியர் இங்கே பதிலளிப்பார். மீண்டும் மெனுவுக்குச் செல்ல *menu* என்று தட்டச்சு செய்யுங்கள்.",
       human_waiting: "எங்கள் முன் மேசை ஊழியர் இங்கே பதிலளிப்பார். தானியங்கி மெனுவுக்குத் திரும்ப *menu* என்று தட்டச்சு செய்யுங்கள்.",
       form_used: "இந்தப் படிவம் ஏற்கனவே பயன்படுத்தப்பட்டது. புதிய ஆர்டருக்கு மெனுவிலிருந்து மீண்டும் தொடங்குங்கள்.",
       form_check: "படிவத்தைச் சரிபார்த்து இவற்றைச் சேர்க்கவும்: {list}. மீண்டும் *விவரங்களை நிரப்பவும்* என்பதைத் தட்டவும்.",

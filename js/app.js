@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var C = window.POLCHE || {};
+  if (C.research === true) document.documentElement.classList.add("research-on");   // shows [data-research] blocks
   var CONSENT_VERSION = "2026-12-v4";
   window.POLCHE_CONSENT_VERSION = CONSENT_VERSION;
 
@@ -38,11 +39,13 @@
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && n.classList.contains("open")) { n.classList.remove("open"); t.setAttribute("aria-expanded", "false"); t.focus(); } });
     }
 
+    /* Remove an empty contact item together with its line break, so no gap or placeholder shows */
+    function dropLine(el) { var n = el.nextSibling, p = el.previousSibling; if (n && n.nodeName === "BR") n.remove(); else if (p && p.nodeName === "BR") p.remove(); el.remove(); }
     $$("[data-phone]").forEach(function (el) {
       var ph = el.getAttribute("data-phone") === "academia" ? (C.academiaPhone || C.phone) : C.phone;
       var keep = el.hasAttribute("data-keep-label");
       if (ph) { if (!keep) el.textContent = ph; if (el.tagName === "A") el.href = "tel:" + ph.replace(/[^\d+]/g, ""); }
-      else if (!keep) el.textContent = "[phone number to be added]";
+      else if (!keep) dropLine(el);
     });
     $$("[data-email]").forEach(function (el) {
       var which = el.getAttribute("data-email"), addr = which === "academia" ? (C.academiaEmail || C.email) : which === "privacy" ? C.grievanceEmail : C.email;
@@ -53,7 +56,7 @@
       var msg = el.getAttribute("data-wa") || "Hello Pôlche";
       el.href = "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(msg);
     });
-    $$("[data-hours]").forEach(function (el) { el.textContent = C.hours || ""; });
+    $$("[data-hours]").forEach(function (el) { if (C.hours) el.textContent = C.hours; else dropLine(el); });
     $$("[data-grievance-name]").forEach(function (el) { el.textContent = C.grievanceName || "Grievance Officer"; });
     $$("[data-reg]").forEach(function (el) {
       var parts = [];
@@ -66,6 +69,15 @@
       else { el.removeAttribute("href"); el.setAttribute("aria-disabled", "true"); el.classList.add("disabled"); el.setAttribute("title", "Payment link will be added soon"); }
     });
     $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+    /* Founding-sponsor line: hidden unless config.js sponsor.show is true with a name and an https link */
+    var S = C.sponsor || {}, legal = $(".site-footer .legalline");
+    if (legal && S.show === true && S.name && /^https:\/\/[^\s"'<>]+$/.test(S.url || "")) {
+      var sp = document.createElement("p");
+      sp.className = "sponsor-line";
+      sp.innerHTML = "Pôlche Oncology is a founding sponsor of <a href=\"" + esc(S.url) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + esc(S.name) +
+        "</a>, an independent cancer charity in India. Some of its founders are also founders of Pôlche.";
+      legal.insertBefore(sp, legal.firstChild);
+    }
     updateBasketBar();
   });
 
@@ -218,7 +230,7 @@
         if (opts.after) opts.after(data, r);
       }).catch(function (err) {
         if (btn) { btn.disabled = false; btn.textContent = btn.getAttribute("data-label") || "Submit"; }
-        showMsg(form, "Sorry, we could not send this just now. Please try again, or call or WhatsApp us. (" + esc(err.message).slice(0, 140) + ")", "warn");
+        showMsg(form, "Sorry, we could not send this just now. Please try again, or message us on WhatsApp. (" + esc(err.message).slice(0, 140) + ")", "warn");
       });
     });
     var b = $("button[type=submit]", form); if (b) b.setAttribute("data-label", b.textContent);

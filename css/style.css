@@ -425,3 +425,44 @@ html[lang="ta-IN"] .nav a{font-size:.9rem}
 .form-list li button{flex-shrink:0;white-space:nowrap}
 html[lang="ta-IN"] .eyebrow,html[lang="ta-IN"] .site-footer h4{letter-spacing:0;text-transform:none}
 html.lang-wait .site-header,html.lang-wait main,html.lang-wait .site-footer{visibility:hidden}
+
+.sponsor-line{font-size:.84rem;color:#BDB5A7;margin-bottom:10px}
+.sponsor-line a{color:#E6D6B8}
+/* Long menus fold into the Menu button earlier, so they never run off the screen */
+@media (max-width:1080px){
+  .header-inner:has(.nav>a:nth-child(9)) .nav-toggle{display:block}
+  .header-inner:has(.nav>a:nth-child(9)) .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--ivory);flex-direction:column;align-items:stretch;padding:10px 22px 18px;border-bottom:1px solid var(--line)}
+  .header-inner:has(.nav>a:nth-child(9)) .nav.open{display:flex}
+  .header-inner:has(.nav>a:nth-child(9)) .nav a{padding:12px 6px;border-bottom:1px solid var(--sand)}
+}
+@media (max-width:1340px){
+  .header-inner:has(.nav>a:nth-child(10)) .nav-toggle{display:block}
+  .header-inner:has(.nav>a:nth-child(10)) .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--ivory);flex-direction:column;align-items:stretch;padding:10px 22px 18px;border-bottom:1px solid var(--line)}
+  .header-inner:has(.nav>a:nth-child(10)) .nav.open{display:flex}
+  .header-inner:has(.nav>a:nth-child(10)) .nav a{padding:12px 6px;border-bottom:1px solid var(--sand)}
+}
+
+/* Research and biobank text shows only when config.js research is true */
+html:not(.research-on) [data-research]{display:none!important}
+html.research-on [data-no-research]{display:none!important}
+
+/* ---------- Test and cancer-type pages (built by scripts/build_seo.py) ---------- */
+.crumbs{margin-bottom:14px;color:var(--muted)}.crumbs a{color:var(--bronze)}
+.test-h1{font-size:clamp(1.9rem,4.2vw,2.8rem);font-variant-numeric:lining-nums}
+.facts{display:grid;grid-template-columns:200px 1fr;gap:0;margin:8px 0 34px;border-top:1px solid var(--line)}
+.facts dt,.facts dd{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.facts dt{font-weight:600;color:var(--navy);font-size:.92rem;padding-right:16px}
+.facts dd{font-size:.97rem}
+@media (max-width:600px){.facts{grid-template-columns:1fr}.facts dt{border-bottom:0;padding-bottom:0}.facts dd{padding-top:4px}}
+.steps-4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:10px 0 30px}
+.faq{border-bottom:1px solid var(--line);padding:12px 0}.faq summary{cursor:pointer;font-weight:600;color:var(--navy)}.faq p{margin:8px 0 0}
+.link-list{list-style:none;padding:0;margin:8px 0 26px}.link-list li{padding:9px 0;border-bottom:1px dotted var(--line)}
+.hub-links{list-style:none;padding:0;margin:10px 0 22px;display:flex;flex-wrap:wrap;gap:8px}
+.hub-links a{display:inline-block;border:1px solid var(--line);background:#FFFDF9;border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--navy);font-size:.92rem}
+.hub-links a:hover{border-color:var(--gold)}
+.az summary{cursor:pointer;font-weight:600;color:var(--navy);margin:6px 0}.az-list{columns:2 320px;column-gap:28px}.az-list li{break-inside:avoid}
+.az-title{font-size:1.5rem}
+.test h3 a{color:inherit;text-decoration:none}.test h3 a:hover{text-decoration:underline;text-decoration-color:var(--gold)}
+/* footer partner links (17 Dec 2026) */
+.site-footer .foot-partner a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(176,138,78,.55)}
+.site-footer .foot-partner a:hover,.site-footer .foot-partner a:focus-visible{border-bottom-color:#B08A4E}

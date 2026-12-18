@@ -1,0 +1,7 @@
+# LAUNCH DAY: replace robots.txt with this file (see the launch checklist).
+User-agent: *
+Allow: /
+Disallow: /stats.html
+Disallow: /rate.html
+
+Sitemap: https://polche.com/sitemap.xml

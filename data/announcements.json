@@ -1,0 +1,137 @@
+{
+  "_how_to_edit": "type is mou, milestone or seeking. For mou, status is signed, partner, discussion or open. For milestone, status is done, now or next, and when is free text such as 'Early 2027'. link may be a page on this site (doctors.html) or an official https address. Set published to false to hide an item. IMPORTANT: this file is public on GitHub, even items with published false, so never put unsigned partner names, prices, contract terms or anything confidential here.",
+  "updated": "2026-12-17",
+  "items": [
+    {
+      "id": "seek-hospitals",
+      "type": "seeking",
+      "title": "Hospitals and oncology departments",
+      "body": "Institutional agreements for molecular and histopathology testing, with sample pick-up from your pathology department and consolidated billing.",
+      "tags": [
+        "Tamil Nadu",
+        "South India"
+      ],
+      "published": true
+    },
+    {
+      "id": "seek-collection",
+      "type": "seeking",
+      "title": "Collection centres across South Asia, the Middle East and Africa",
+      "body": "Clinics, hospitals and laboratories that can collect and ship samples, from every district of Tamil Nadu to partners abroad. We provide training, kits and a written service agreement.",
+      "tags": [
+        "Tamil Nadu",
+        "South Asia",
+        "Middle East",
+        "Africa"
+      ],
+      "published": true
+    },
+    {
+      "id": "seek-diagnostic",
+      "type": "seeking",
+      "title": "Accredited diagnostic and reference laboratories",
+      "body": "Partners for tests we do not run in-house, with the partner named on the report and its pathologist signing.",
+      "tags": [
+        "India",
+        "International"
+      ],
+      "published": true
+    },
+    {
+      "id": "seek-workshops",
+      "type": "seeking",
+      "title": "Workshop hosts for Pôlche Academia",
+      "body": "Medical and life-science colleges to host the one-day hands-on molecular diagnostics workshop, under a signed MOU.",
+      "tags": [
+        "Colleges",
+        "Hospitals"
+      ],
+      "published": true
+    },
+    {
+      "id": "seek-international",
+      "type": "seeking",
+      "title": "International pilot partners",
+      "body": "Hospitals, laboratories and universities interested in a pilot for cancer molecular diagnostics and training.",
+      "tags": [
+        "Bolivia",
+        "Vietnam",
+        "Ghana"
+      ],
+      "published": true
+    },
+    {
+      "id": "mou-diagnostring",
+      "type": "mou",
+      "status": "partner",
+      "title": "Diagnostring Laboratories Pvt Ltd",
+      "body": "Research and development partner of Pôlche: genomics and AI for affordable cancer diagnostics. Founded in Chennai in 2016.",
+      "link": "diagnostring.html",
+      "linkText": "About our R&D partner",
+      "published": true
+    },
+    {
+      "id": "mou-referral-labs",
+      "type": "mou",
+      "status": "discussion",
+      "title": "Referral laboratory agreements",
+      "body": "Written agreements with accredited partner laboratories in India, so every test on our menu has a named laboratory and a signing pathologist.",
+      "published": true
+    },
+    {
+      "id": "mou-workshop-sites",
+      "type": "mou",
+      "status": "open",
+      "title": "Academic workshop collaborations",
+      "body": "The one-day hands-on workshop runs at Madurai and Bhopal. More sites are added after an MOU is signed.",
+      "link": "courses.html",
+      "linkText": "See the courses",
+      "published": true
+    },
+    {
+      "id": "ms-incorporated",
+      "type": "milestone",
+      "status": "done",
+      "when": "2025",
+      "title": "Pôlche Oncology Private Limited incorporated in Madurai",
+      "body": "Molecular diagnostics for cancer, and Pôlche Academia, its education division.",
+      "published": true
+    },
+    {
+      "id": "ms-academia",
+      "type": "milestone",
+      "status": "done",
+      "when": "December 2026",
+      "title": "Pôlche Academia courses announced",
+      "body": "Live online courses in molecular diagnostics, precision oncology and AI, and a one-day hands-on workshop at Madurai and Bhopal.",
+      "published": true
+    },
+    {
+      "id": "ms-madurai",
+      "type": "milestone",
+      "status": "now",
+      "when": "Madurai",
+      "title": "Madurai base being set up",
+      "body": "Front desk, sample logistics and a laboratory information system, built to the standards our partners expect.",
+      "published": true
+    },
+    {
+      "id": "ms-tn-rollout",
+      "type": "milestone",
+      "status": "next",
+      "when": "2027",
+      "title": "Tamil Nadu rollout",
+      "body": "Collection points district by district, with hospital pick-up across the state.",
+      "published": true
+    },
+    {
+      "id": "ms-inhouse",
+      "type": "milestone",
+      "status": "next",
+      "when": "Next",
+      "title": "First in-house molecular tests",
+      "body": "A small set of PCR tests in our own laboratory, with accreditation pursued after that.",
+      "published": true
+    }
+  ]
+}

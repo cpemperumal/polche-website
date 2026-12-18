@@ -18,7 +18,8 @@
   var LANGS = (F.languages || []).filter(function (l) { return ON.indexOf(CODE[l[0]] || "") >= 0; });
   var N = function (s) { return s; };   // marks English text that is translated later (step titles, table labels)
   var LIVE = !!(C.supabaseUrl && C.supabaseKey), SB = (C.supabaseUrl || "").replace(/\/$/, "");
-  var CONSENT_VERSION = "2026-12-v4";
+  var RESEARCH = (window.POLCHE || {}).research === true;   // config.js: research and biobank questions
+  var CONSENT_VERSION = RESEARCH ? "2026-12-v4" : "2026-12-v5";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var byId = {}; TESTS.forEach(function (t) { byId[t.id] = t; });
@@ -57,7 +58,7 @@
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
       .then(function (r) {
         captchaToken = ""; try { window.turnstile && window.turnstile.reset(); } catch (e) {}
-        if (!r.ok || !r.j.access_token) return T(r.status === 429 ? "Too many orders are being started from this connection. Please wait a few minutes, or call our front desk." : "The check did not work. Please try it again.");
+        if (!r.ok || !r.j.access_token) return T(r.status === 429 ? "Too many orders are being started from this connection. Please wait a few minutes, or message our front desk on WhatsApp." : "The check did not work. Please try it again.");
         S.session = r.j.access_token; S.session_exp = Date.now() + (r.j.expires_in || 3600) * 1000;
         var had = (S.forms || []).length; S.forms = (S.forms || []).filter(function (f) { return f.path.indexOf(uid() + "/") === 0; });   // files belong to one session
         if (had !== S.forms.length) S.forms_dropped = true;
@@ -273,15 +274,15 @@
       html: function () {
         if (minor()) S.consent_given_by = "guardian"; else if (!S.consent_given_by && S.who === "patient") S.consent_given_by = "self";
         var res = function (v, text) { return '<label class="check"><input type="radio" name="residual" value="' + v + '"' + (S.residual_sample === v ? " checked" : "") + "> <span>" + esc(text) + "</span></label>"; };
-        return "<p>" + T("Please read <a href=\"consent.html\" target=\"_blank\">Consent, research and biobank</a> and our <a href=\"privacy.html\" target=\"_blank\">privacy notice</a>. You can change or withdraw any choice later. Saying no to the optional items does not affect the test or care.") + "</p>" +
+        return "<p>" + (RESEARCH ? T("Please read <a href=\"consent.html\" target=\"_blank\">Consent, research and biobank</a> and our <a href=\"privacy.html\" target=\"_blank\">privacy notice</a>. You can change or withdraw any choice later. Saying no to the optional items does not affect the test or care.") : T("Please read our <a href=\"consent.html\" target=\"_blank\">consent page</a> and <a href=\"privacy.html\" target=\"_blank\">privacy notice</a>.")) + "</p>" +
           (TA ? '<p class="small muted">' + T("This consent is shown in Tamil. The English wording on the consent page is the reference version.") + "</p>" : "") +
-          (S.who === "clinic" ? '<p class="notice small">' + T("You are ordering for a patient. Tick only the choices the patient (or their guardian) has agreed to.") + "</p>" : "") +
+          (S.who === "clinic" ? '<p class="notice small">' + T(RESEARCH ? "You are ordering for a patient. Tick only the choices the patient (or their guardian) has agreed to." : "You are ordering for a patient. Tick the consent only if the patient (or their guardian) has agreed.") + "</p>" : "") +
           "<label>" + T("Who is giving consent?") + "</label>" + tiles("consent_given_by", minor() ? F.consentBy.filter(function (c) { return c[0] !== "self"; }) : F.consentBy, S.consent_given_by) +
           (minor() ? '<p class="small muted">' + T("The patient is under 18, so a parent or legal guardian gives consent.") + "</p>" : "") +
           '<div id="guardian"' + (S.consent_given_by && S.consent_given_by !== "self" ? "" : " hidden") + ' class="row"><div><label for="f-cname">' + T("Full name of the person giving consent") + '</label><input id="f-cname" maxlength="120" value="' + esc(S.consenter_name || "") + '"></div>' +
           '<div><label for="f-rel">' + T("Relationship to the patient") + "</label>" + select("f-rel", F.relationship, S.consenter_relationship) + "</div></div>" +
           '<div class="consent-box">' + checkbox("c-testing", S.consent_testing, T("<b>Required.</b> I agree that Pôlche Oncology Private Limited may use these details to arrange the tests, send the report to me (by WhatsApp or email) and to my doctor, bill me, and keep the records the law requires. I understand that the tests are performed, and the reports signed, by accredited partner laboratories in India on Pôlche’s behalf.")) + "</div>" +
-          '<div class="consent-box">' + checkbox("c-ci", S.consent_clinical_intelligence, T("<b>Optional.</b> Pôlche may use my information, with my name and contact details removed, to study test results and outcomes and improve cancer services in our region.")) + "</div>" +
+          (RESEARCH ? '<div class="consent-box">' + checkbox("c-ci", S.consent_clinical_intelligence, T("<b>Optional.</b> Pôlche may use my information, with my name and contact details removed, to study test results and outcomes and improve cancer services in our region.")) + "</div>" +
           '<div class="consent-box">' + checkbox("c-rc", S.consent_research_contact, T("<b>Optional.</b> Pôlche may contact me about research studies approved by an ethics committee. I will decide separately for each study.")) + "</div>" +
           '<div class="consent-box"><b>' + T("Leftover sample.") + "</b> " + T("After testing, some sample, DNA or RNA may be left over. What should happen to it?") +
           res("discard", label(F.residual, "discard")) + res("biobank", label(F.residual, "biobank")) +
@@ -290,14 +291,15 @@
           checkbox("c-bs", S.consent_biobank_share_india, T("Optional. Coded samples and data may be used by approved researchers in India, including Diagnostring Laboratories Pvt Ltd (Pôlche’s research partner), under a written agreement and ethics committee approval.")) +
           checkbox("c-bc", S.consent_biobank_commercial, T("Optional. This work may lead to tests or products that are sold. I understand I will not be paid or receive any share of profits.")) + "</div>" +
           res("decide_later", label(F.residual, "decide_later")) +
-          '<p class="small muted">' + T("You will not receive results from research on your sample; your own test report is not affected. Samples and data never leave India. Until an ethics committee has approved the Pôlche sample repository, nothing is kept for research: leftover material is kept only for your care and legal record-keeping, then destroyed. You can ask us at any time to destroy your stored sample.") + "</p></div>";
+          '<p class="small muted">' + T("You will not receive results from research on your sample; your own test report is not affected. Samples and data never leave India. Until an ethics committee has approved the Pôlche sample repository, nothing is kept for research: leftover material is kept only for your care and legal record-keeping, then destroyed. You can ask us at any time to destroy your stored sample.") + "</p></div>"
+          : '<p class="small muted">' + T("Any sample left after testing is kept only as long as needed for the patient’s care, repeat testing and the records the law requires, then destroyed safely. Tissue blocks and slides belong to the patient and can be returned on request.") + "</p>");
       },
       picked: function (n, v) { if (n === "consent_given_by") $("#guardian").hidden = v === "self"; },
       after: function () { $$('input[name="residual"]').forEach(function (r) { r.addEventListener("change", function () { $("#biobank-options").hidden = this.value !== "biobank"; }); }); },
       read: function () {
-        var r = $('input[name="residual"]:checked'); S.residual_sample = r ? r.value : "";
+        var r = $('input[name="residual"]:checked'); S.residual_sample = RESEARCH ? (r ? r.value : "") : "discard";
         S.consenter_name = clean($("#f-cname").value); S.consenter_relationship = $("#f-rel").value;
-        S.consent_testing = $("#c-testing").checked; S.consent_clinical_intelligence = $("#c-ci").checked; S.consent_research_contact = $("#c-rc").checked;
+        S.consent_testing = $("#c-testing").checked; S.consent_clinical_intelligence = RESEARCH && $("#c-ci").checked; S.consent_research_contact = RESEARCH && $("#c-rc").checked;
         var bio = S.residual_sample === "biobank";
         S.consent_biobank_genetic = bio && $("#c-bg").checked; S.consent_biobank_share_india = bio && $("#c-bs").checked; S.consent_biobank_commercial = bio && $("#c-bc").checked;
       },
@@ -324,7 +326,7 @@
           row(N("Email"), S.email || T("Not given"), "contact") +
           row(N("Address"), [S.address_line, S.locality, S.district, T(S.state), S.pincode].filter(Boolean).join(", "), "address") +
           row(N("Doctor"), S.referring_doctor + (S.hospital ? ", " + S.hospital : ""), "doctor") +
-          row(N("Consent"), label(F.consentBy, S.consent_given_by) + (S.consent_given_by !== "self" ? " (" + S.consenter_name + ")" : "") + " · " + T("leftover sample:") + " " + T(({ discard: "destroy", biobank: "keep for research", decide_later: "decide later" })[S.residual_sample]), "consent") +
+          row(N("Consent"), label(F.consentBy, S.consent_given_by) + (S.consent_given_by !== "self" ? " (" + S.consenter_name + ")" : "") + (RESEARCH ? " · " + T("leftover sample:") + " " + T(({ discard: "destroy", biobank: "keep for research", decide_later: "decide later" })[S.residual_sample]) : ""), "consent") +
           "</tbody></table>" +
           '<p class="small muted">' + T("When you place the order you will see the price. Nothing is charged now: our front desk calls you to confirm the test and the collection, then sends a secure payment link.") + "</p>";
       },
@@ -466,7 +468,7 @@
         '<h3 class="wz-group">' + T("Price") + '</h3><table class="wz-review wz-fee"><tbody>' + priceRows +
         '<tr class="wz-total"><th>' + T("Total") + (r.has_unit_prices ? " " + T("(tests priced per marker are added once the number of markers is known)") : "") + "</th><td>" + rupees(r.total) + "</td></tr></tbody></table>" +
         '<p class="small muted">' + T("Home collection or courier, if you need them, are added and agreed with you before collection.") + "</p>") +
-      '<h3 class="wz-group">' + T("What happens next") + '</h3><ol class="next-steps"><li>' + T("Our front desk calls you on +91 {phone} ({hours}) to confirm the test and how the sample will be collected.", { phone: esc(S.phone_local), hours: esc(T(C.hours || "working hours")) }) + "</li>" +
+      '<h3 class="wz-group">' + T("What happens next") + '</h3><ol class="next-steps"><li>' + T("Our front desk calls you on +91 {phone} to confirm the test and how the sample will be collected.", { phone: esc(S.phone_local) }) + "</li>" +
       "<li>" + T(by) + "</li><li>" + T("You can follow every step on the tracking page.") + "</li></ol>" +
       (window.PolchePass ? '<h3 class="wz-group">' + T("Your order pass") + "</h3>" + window.PolchePass(view) : "") +
       '<div class="actions"><a class="btn" href="track.html#t=' + encodeURIComponent(r.tracking_id) + '">' + T("Track this order") + "</a>" + (wa && S.updates_channel === "whatsapp" ? '<a class="btn ghost" href="' + esc(wa) + '">' + T("Open WhatsApp") + "</a>" : "") + "</div>" +
@@ -480,7 +482,7 @@
     (window.PolcheLang ? window.PolcheLang.ready : Promise.resolve()).then(init);
   });
   function init() {
-    wz = W({ key: "polche_order_v2", steps: STEPS, onFinish: submit });
+    wz = W({ key: "polche_order_v2", steps: RESEARCH ? STEPS : STEPS.filter(function (s) { return s.id !== "about"; }), onFinish: submit });
     S = wz.S;
     if (!S.tests && window.PolcheBasket) S.tests = window.PolcheBasket.list().map(function (t) { return t.id; });   // tests added on the test menu
     var want = new URLSearchParams(location.search).get("test");

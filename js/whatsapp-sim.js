@@ -66,7 +66,7 @@
   }
   async function process(msg) {
     if (msg && msg.notify) { await deliver(msg.notify); return; }
-    session.phone = el.phone.value;
+    session.phone = (el.phone.value || "+91 00000 00000");
     try {
       var res = await bot.handle(session, msg);
       session = res.session;
@@ -102,7 +102,7 @@
     return '<div class="wf"' + show + '><label for="' + id + '">' + U.esc(f.label) + (f.required ? "" : ' <span class="opt">' + U.esc(E.tr(lang, "f_optional")) + '</span>') + '</label><input id="' + id + '" name="' + f.name + '" type="' + (f.type === "number" ? "number" : f.type === "tel" ? "tel" : "text") + '"' + (f.pattern ? ' pattern="' + f.pattern + '" inputmode="numeric"' : "") + (f.min != null ? ' min="' + f.min + '" max="' + f.max + '"' : "") + ' value="' + U.esc(v) + '"' + req + '></div>';
   }
   function openFlow(r) {
-    var pre = { phone: el.phone.value }, L = r.lang || "en", T = function (k, x) { return E.tr(L, k, x); };
+    var pre = { phone: (el.phone.value || "+91 00000 00000") }, L = r.lang || "en", T = function (k, x) { return E.tr(L, k, x); };
     sheet('<div class="wa-sheet-head"><b>' + U.esc(T("f_title")) + '</b><button type="button" class="wa-x" aria-label="Close">×</button></div>' +
       '<form class="wa-flow" novalidate lang="' + L + '"><p class="small muted">' + T("f_secure", { consent: '<a href="consent.html" target="_blank">' + U.esc(T("f_consent")) + '</a>', privacy: '<a href="privacy.html" target="_blank">' + U.esc(T("f_privacy")) + '</a>' }) + '</p>' +
       r.fields.map(function (f) { return field(f, pre, L); }).join("") +
@@ -246,13 +246,13 @@
     });
     U.$("#fd-sample-app").addEventListener("click", function () {
       D.createApplication({ ref: E.makeRef("PA"), tracking_id: E.makeTrackingId("AP"), channel: "website", courses: "AI1", course_title: "AI1 Basics of Machine Learning",
-        full_name: "Priya Raman", email: "priya@example.com", phone: el.phone.value, whatsapp_updates: true, preferred_language: session.lang || "en" });
+        full_name: "Priya Raman", email: "priya@example.com", phone: (el.phone.value || "+91 00000 00000"), whatsapp_updates: true, preferred_language: session.lang || "en" });
     });
     U.$("#fd-reset").addEventListener("click", function () { D.reset(); session = {}; el.log.querySelectorAll(".wa-msg").forEach(function (m) { m.remove(); }); });
     D.on(function (evt) {
       drawFrontDesk();
       var who = evt.order || evt.app;
-      if (evt.type === "status" && who && who.whatsapp_updates !== false && E.samePhone(who.phone, el.phone.value)) {
+      if (evt.type === "status" && who && who.whatsapp_updates !== false && E.samePhone(who.phone, (el.phone.value || "+91 00000 00000"))) {
         // patient's own cancellation is answered in the chat itself; the staff one is announced
         if (evt.status === "cancelled" && evt.by === "patient") return;
         var msgs = E.notification(evt.view, evt.status, { siteUrl: "", lang: session.lang || E.langOf(who.preferred_language) });

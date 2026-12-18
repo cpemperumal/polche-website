@@ -11,7 +11,7 @@ var POLCHE_ACADEMIA = {
   firstCourses: "July 2027 (MD1 and AI1)",
   scholarshipNote: "Pôlche Academia Scholarships, covering a portion of the fee, are available for deserving candidates. Overseas students from low- and middle-income countries are encouraged to apply.",
   feeNote: "Inaugural fees for our first intake are shown at the end of your application, before you pay.",
-  seatNote: "Seats may fill quickly, and numbers in each class are limited. Please call Pôlche Academia to check seat availability before you apply.",
+  seatNote: "Seats may fill quickly, and numbers in each class are limited. Please message or email Pôlche Academia to check seat availability before you apply.",
 
   programmes: [
     {

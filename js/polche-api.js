@@ -102,7 +102,7 @@
         o.confirmed_price = (extra && extra.price) || o.demo_total || 6000;   // preview: the example price shown when the order was placed
         o.payment_link = "#demo-pay:" + o.tracking_id;
         o.expected_report_date = today(7);
-        o.collection_plan = o.collection_preference === "home" ? "Home collection tomorrow, 8 to 10 AM" : "Walk in at Pôlche Oncology, Madurai, Monday to Saturday, 8 AM to 6 PM";
+        o.collection_plan = o.collection_preference === "home" ? "Home collection tomorrow, 8 to 10 AM" : "Walk in at Pôlche Oncology, Madurai";
       }
       if (status === "cancelled") { o.cancelled_by = "staff"; }
       o.status = status;

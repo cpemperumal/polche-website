@@ -1,0 +1,143 @@
+{
+  "_how_to_edit": "Rules for scripts/site_guard.py. Change only after a Leadership-approved row in Polche_OS/00_LEADERSHIP_ONLY/LEARNING_LOG.md (owner: website-guardian). Patterns are regular expressions matched against the visible text of every page, case-insensitive. allow_if_context: if the 80 characters around a match fit one of these, it is not a problem.",
+  "version": "2026-12-17",
+  "banned_phrases": [
+    {
+      "pattern": "\\b(best|No\\.? ?1|number one|leading|largest|fastest|cheapest|lowest price|top[- ]rated|world[- ]class|unmatched|unrivalled|most trusted|trusted by|preferred by|India.s first|only lab)\\b",
+      "why": "superlative or comparative claim (NMC Guidelines Oct 2026; ASCI healthcare guidelines)",
+      "allow_if_context": [
+        "best (way|time) to",
+        "at best",
+        "in the best interest"
+      ]
+    },
+    {
+      "pattern": "(\\bguarantee[ds]?\\b|\\bguaranteed\\b|\\b100 ?%|\\bmiracle\\b|\\berror[- ]free\\b|\\bzero errors?\\b|\\balways accurate\\b|\\bnever wrong\\b)",
+      "why": "guaranteed outcome or accuracy claim (NMC Oct 2026; Consumer Protection Act misleading advertisement)",
+      "allow_if_context": [
+        "100 ?% (refund|of the fee)"
+      ]
+    },
+    {
+      "pattern": "\\b(cures?|cured|curing)\\b",
+      "why": "cure claim (Drugs and Magic Remedies Act lists cancer; NMC Oct 2026)",
+      "allow_if_context": [
+        "secure",
+        "procure"
+      ]
+    },
+    {
+      "pattern": "\\b(discount|cashback|coupon|promo code|limited[- ](time|period)|hurry|% off|free (test|check-?up|screening)|offer ends)\\b",
+      "why": "offer or discount that encourages testing (NMC Oct 2026)",
+      "allow_if_context": [
+        "do not offer any discount",
+        "no discount",
+        "never .{0,20}discount",
+        "without any discount",
+        "total ?/ ?free",
+        "free light chain",
+        "free repeat",
+        "cancel (it )?free",
+        "free before collection",
+        "free of charge to the patient"
+      ]
+    },
+    {
+      "pattern": "\\b(testimonial|patients say|happy patients|success stor(y|ies)|before and after)\\b",
+      "why": "testimonial or success story (NMC Oct 2026)",
+      "allow_if_context": [
+        "scholarship or testimonial in Pôlche marketing",
+        "media and testimonial",
+        "Testimonial Release"
+      ]
+    },
+    {
+      "pattern": "\\b(NABL[- ]accredited|NABL accreditation|accredited by NABL|CAP[- ]accredited|ISO 15189 accredited)\\b",
+      "why": "accreditation Pôlche does not hold (no NABL claim until granted)",
+      "allow_if_context": [
+        "no NABL claim",
+        "until .{0,40}accreditation",
+        "partner"
+      ]
+    },
+    {
+      "pattern": "\\b(commission|referral fee|incentive) (for|to) (doctors?|referr)",
+      "why": "referral payment to doctors (NMC Guidelines 2026 cl. 8.1)",
+      "allow_if_context": [
+        "does not pay",
+        "never pay",
+        "not pay or accept",
+        "no referral"
+      ]
+    }
+  ],
+  "secret_patterns": [
+    [
+      "service_role",
+      "Supabase service-role key or reference"
+    ],
+    [
+      "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+      "private key"
+    ],
+    [
+      "\\bsk_live_[A-Za-z0-9]{8,}",
+      "live secret API key"
+    ],
+    [
+      "\\brzp_live_[A-Za-z0-9]{8,}\\b.{0,40}secret",
+      "Razorpay secret"
+    ],
+    [
+      "\\bre_[A-Za-z0-9]{24,}\\b",
+      "Resend API key"
+    ],
+    [
+      "RAZORPAY_WEBHOOK_SECRET\\s*=\\s*\\S",
+      "Razorpay webhook secret value"
+    ],
+    [
+      "\\bghp_[A-Za-z0-9]{30,}",
+      "GitHub token"
+    ]
+  ],
+  "phone_pattern": "(?<![\\d/.-])(?:\\+91[\\s-]?)?[6-9]\\d{4}[\\s-]?\\d{5}(?![\\d/.-])",
+  "allowed_email_domains": "@(polche\\.com|example\\.(com|org)|polcheoncology\\.com)$",
+  "footer_must_contain": [
+    "CIN U86905TN2025PTC186229",
+    "not medical advice"
+  ],
+  "pages_without_scripts": [
+    "404.html",
+    "stats.html"
+  ],
+  "noindex_pages": [
+    "brief.html",
+    "stats.html",
+    "rate.html"
+  ],
+  "page_must_contain": {
+    "contact.html": [
+      "data-grievance-name",
+      "data-email=\"privacy\"",
+      "Registered office",
+      "CIN U86905TN2025PTC186229"
+    ],
+    "privacy.html": [
+      "data-grievance-name",
+      "Data Protection Board"
+    ],
+    "terms.html": [
+      "id=\"prices\""
+    ],
+    "consent.html": [
+      "Testing and care (required)"
+    ],
+    "refunds.html": [
+      "refund"
+    ],
+    "delivery.html": [
+      "WhatsApp"
+    ]
+  }
+}

@@ -17,7 +17,6 @@ var POLCHE_PLACES = [
     { name: "Madurai", status: "yes", points: [
         { name: "Pôlche Oncology, Madurai",
           address: "5/6-A, Vilacheri Main Road, Madurai South, Madurai, Tamil Nadu 625006",
-          hours: "Monday to Saturday, 8:00 AM to 6:00 PM",
           mapLink: "https://www.google.com/maps/search/?api=1&query=5%2F6-A+Vilacheri+Main+Road+Madurai+625006" } ] },
     { name: "Ariyalur", status: "no" },
     { name: "Chengalpattu", status: "no" },
