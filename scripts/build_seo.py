@@ -30,6 +30,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # ---------------- settings ----------------
 SITE = "https://polche.com"          # the public address after launch (no trailing slash)
+DOMAIN_LIVE = False                  # LAUNCH DAY: set True once polche.com opens this site
+PREVIEW_SITE = "https://cpemperumal.github.io/polche-website"
+SHARE = SITE if DOMAIN_LIVE else PREVIEW_SITE   # address WhatsApp, LinkedIn etc. use for link previews
 TAMIL_REVIEWED = False               # True only after a native speaker and a doctor have checked the Tamil pages
 GOOGLE_VERIFY = ""                   # Google Search Console "HTML tag" content value, if you use that method
 BING_VERIFY = ""                     # Bing Webmaster Tools "msvalidate.01" content value
@@ -180,7 +183,7 @@ def page(prefix, lang, title, desc, canonical, body, head_extra="", noindex=Fals
             "var t={id:b.getAttribute('data-order-test'),name:b.getAttribute('data-name')};if(!PolcheBasket.has(t.id))PolcheBasket.toggle(t);location.href=b.getAttribute('href');});</script>\n"
             "</body>\n</html>\n") % (
         lang, E(title), E(desc), '<meta name="robots" content="noindex, nofollow">\n' if noindex else "", E(canonical), alt,
-        E(title), E(desc), E(canonical), SITE, prefix, prefix, head_extra, header, body, footer, prefix, prefix, prefix)
+        E(title), E(desc), E(canonical.replace(SITE, SHARE, 1)), SHARE, prefix, prefix, head_extra, header, body, footer, prefix, prefix, prefix)
 
 
 def sample_text(sample):
@@ -389,8 +392,17 @@ def main():
         if not fn.endswith(".html") or fn in SKIP_PAGES:
             continue
         s = rd(fn)
-        block = '<!-- SEO:START -->\n<link rel="canonical" href="%s/%s">\n<meta property="og:url" content="%s/%s">\n' % (
-            SITE, "" if fn == "index.html" else fn, SITE, "" if fn == "index.html" else fn)
+        path = "" if fn == "index.html" else fn
+        block = '<!-- SEO:START -->\n<link rel="canonical" href="%s/%s">\n<meta property="og:url" content="%s/%s">\n' % (SITE, path, SHARE, path)
+        # link previews (WhatsApp, LinkedIn, email): absolute image and the site name
+        s = re.sub(r'<meta property="og:image" content="[^"]*">\n?', "", s)
+        if 'property="og:title"' not in re.sub(r"<!-- SEO:START -->.*?<!-- SEO:END -->\n", "", s, flags=re.S):
+            tm = re.search(r"<title>(.*?)</title>", s, re.S); dm = re.search(r'<meta name="description" content="([^"]*)"', s)
+            if tm: block += '<meta property="og:title" content="%s">\n' % tm.group(1).strip()
+            if dm: block += '<meta property="og:description" content="%s">\n' % dm.group(1)
+        block += ('<meta property="og:type" content="website">\n<meta property="og:site_name" content="Pôlche">\n'
+                  '<meta property="og:image" content="%s/images/icon-512.png">\n<meta property="og:image:width" content="512">\n'
+                  '<meta property="og:image:height" content="512">\n<meta property="og:image:alt" content="Pôlche logo">\n') % SHARE
         if fn == "index.html":
             if GOOGLE_VERIFY: block += '<meta name="google-site-verification" content="%s">\n' % E(GOOGLE_VERIFY)
             if BING_VERIFY: block += '<meta name="msvalidate.01" content="%s">\n' % E(BING_VERIFY)
